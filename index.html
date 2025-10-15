@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>My first calculator</title>
+  <style>
+    body{
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    main{
+      text-align: center;
+    }
+    input{
+      width: 260px;
+      height: 50px;
+      font-size: 24px;
+      text-align: right;
+      margin-bottom: 12px;
+      padding-right: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+    .btn_group{
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    button{
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #313131;
+      color: orangered;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-orange{
+      background-color:  #313131;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <input type="text" disabled id="output" value="0" />
+    <!-- Row 1 -->
+    <div class="btn_group">
+      <button data-type="operand" value="7">7</button>
+      <button data-type="operand" value="8">8</button>
+      <button data-type="operand" value="9">9</button>
+      <button data-type="operand" value="0">0</button>
+      <button data-type="operator" value="/">/</button>
+    </div>
+    <!-- Row 2 -->
+    <div class="btn_group">
+      <button data-type="operand" value="4">4</button>
+      <button data-type="operand" value="5">5</button>
+      <button data-type="operand" value="6">6</button>
+      <button data-type="operator" value="*">×</button>
+      <button data-type="operand" value=".">.</button>
+    </div>
+    <!-- Row 3 -->
+    <div class="btn_group">
+      <button data-type="operand" value="1">1</button>
+      <button data-type="operand" value="2">2</button>
+      <button data-type="operand" value="3">3</button>
+      <button data-type="operator" value="-">−</button>
+      <button data-type="operator" value="%">%</button>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="btn_group">
+      <button data-type="operand" value="0">0</button>
+      <button data-type="operator" value="+">+</button>
+      <button class="btn-orange" data-type="operator" value="=">=</button>
+      <button data-type="clear" value="clear">C</button>
+    </div>
+
+  </main>
+  <script>
+    const output = document.getElementById("output");
+
+    function inputDigit(digit){
+       if (output.value === "0"){
+         output.value = digit;
+       }
+       else {
+         output.value += digit;
+       }
+    }
+
+    // operand buttons (numbers and dot)
+    document.querySelectorAll('[data-type="operand"]').forEach(btn =>{
+      btn.addEventListener("click", () => inputDigit(btn.value));
+    });
+
+    // operator buttons currently append the operator (you can change behavior later)
+    document.querySelectorAll('[data-type="operator"]').forEach(btn =>{
+      btn.addEventListener("click", () => inputDigit(btn.value));
+    });
+
+    // clear button
+    document.querySelectorAll('[data-type="clear"]').forEach(btn =>{
+      btn.addEventListener("click", () => {
+        output.value = "0";
+      });
+    });
+
+    let prev = null;   // The first number
+    let curr = "0";    // The number showing on the screen
+    let op = null;     // The operator (+, -, *, /)
+
+    function setOperator(nextOp) {
+      prev = curr;      // Save the first number
+      op = nextOp;      // Remember the operator (+, -, etc.)
+      curr = "0";       // Clear the screen for the next number
+      output.value = curr;
+    }
+
+
+  </script>
+</body>
+</html>
+
